@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 - Beautiful Celebration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .year-text {
+            font-size: 200px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 8s ease infinite, floatUp 4s ease-in-out infinite;
+            text-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            letter-spacing: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .year-text:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 30px rgba(240, 147, 251, 0.8));
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .subtitle {
+            font-size: 28px;
+            color: #ffffff;
+            margin-top: 20px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            animation: fadeIn 1.5s ease;
+            text-shadow: 0 0 30px rgba(240, 147, 251, 0.5);
+        }
+
+        .info-box {
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px 50px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+            animation: slideUp 1.2s ease;
+        }
+
+        .message {
+            color: #ffffff;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 15px 0;
+            animation: fadeIn 2s ease;
+        }
+
+        .emoji {
+            font-size: 32px;
+            margin: 0 10px;
+            display: inline-block;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hint-text {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #f093fb;
+            font-size: 16px;
+            text-shadow: 0 0 20px #f093fb;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .particles-info {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            color: #4facfe;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px #4facfe;
+            display: none;
+        }
+
+        .image-container {
+            margin-bottom: 30px;
+            animation: slideDown 1.2s ease;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #f093fb;
+            box-shadow: 0 0 40px rgba(240, 147, 251, 0.6), 0 0 80px rgba(102, 126, 234, 0.3);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="container">
+        <div class="image-container">
+            <img class="profile-image" src="../HYN.jpeg" alt="Profile Image">
+        </div>
+        <div class="year-text">2026</div>
+        <div class="subtitle">✨ Welcome to a New Year ✨</div>
+        
+        <div class="info-box">
+            <div class="message">
+                <span class="emoji">🎊</span>
+                <strong>Happy 2026!</strong> A year full of endless possibilities, dreams, and beautiful moments.
+            </div>
+            <div class="message">
+                Make every day count • Celebrate every win • Chase your dreams fearlessly
+            </div>
+            <div class="message">
+                <span class="emoji">🌟</span>
+                You have the power to create magic in 2026!
+                <div style="font-size: 14px; margin-top: 8px; font-style: italic; color: #f093fb;">
+                    ~ JHameSH
+                </div>
+            </div>
+        </div>
+
+        <div class="hint-text">✦ Click the year above for celebration ✦</div>
+        <div style="position: fixed; bottom: 95px; left: 50%; transform: translateX(-50%); color: #f093fb; font-size: 16px; text-shadow: 0 0 15px #f093fb; font-weight: 400; letter-spacing: 1px; font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;">
+            
+        </div>
+    </div>
+
+    <div class="particles-info">
+        Particles: <span id="count">0</span>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        let particles = [];
+        let time = 0;
+        let clicked = false;
+
+        // Beautiful particle class
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 8 + 3;
+                this.speedX = (Math.random() - 0.5) * 12;
+                this.speedY = (Math.random() - 0.5) * 12 - 3;
+                this.color = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe'][Math.floor(Math.random() * 5)];
+                this.life = 100;
+                this.maxLife = 100 + Math.random() * 100;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.1;
+                this.shape = Math.floor(Math.random() * 3); // 0: circle, 1: square, 2: star
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += 0.2; // gravity
+                this.rotation += this.rotationSpeed;
+                this.life--;
+
+                return this.life > 0;
+            }
+
+            draw() {
+                const opacity = this.life / this.maxLife;
+                ctx.globalAlpha = opacity;
+                ctx.fillStyle = this.color;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+
+                if (this.shape === 0) {
+                    // Circle with glow
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = 15;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.shape === 1) {
+                    // Square with glow
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = 15;
+                    ctx.fillRect(-this.size, -this.size, this.size * 2, this.size * 2);
+                } else {
+                    // Star
+                    this.drawStar(0, 0, this.size);
+                }
+
+                ctx.restore();
+            }
+
+            drawStar(cx, cy, size) {
+                const spikes = 5;
+                let rot = Math.PI / 2 * 3;
+                let step = Math.PI / spikes;
+
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 15;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - size);
+
+                for (let i = 0; i < spikes; i++) {
+                    ctx.lineTo(cx + Math.cos(rot) * size, cy + Math.sin(rot) * size);
+                    rot += step;
+                    ctx.lineTo(cx + Math.cos(rot) * size / 2, cy + Math.sin(rot) * size / 2);
+                    rot += step;
+                }
+
+                ctx.lineTo(cx, cy - size);
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        // Floating background particles
+        class BackgroundParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 1;
+                this.speedY = (Math.random() - 0.5) * 1;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Create background particles
+        let bgParticles = [];
+        for (let i = 0; i < 100; i++) {
+            bgParticles.push(new BackgroundParticle());
+        }
+
+        // Draw animated background
+        function drawBackground() {
+            // Gradient background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#0f0c29');
+            gradient.addColorStop(0.5, '#302b63');
+            gradient.addColorStop(1, '#24243e');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Animated overlay
+            const overlay = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 500);
+            overlay.addColorStop(0, `rgba(240, 147, 251, ${0.1 + Math.sin(time * 0.01) * 0.05})`);
+            overlay.addColorStop(1, 'rgba(240, 147, 251, 0)');
+            ctx.fillStyle = overlay;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Background particles
+            bgParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+        }
+
+        // Main animation
+        function animate() {
+            drawBackground();
+
+            // Update and draw particles
+            particles = particles.filter(p => p.update());
+            particles.forEach(p => p.draw());
+
+            // Update stats
+            document.getElementById('count').textContent = particles.length;
+
+            ctx.globalAlpha = 1;
+            time++;
+            requestAnimationFrame(animate);
+        }
+
+        // Click to create explosion
+        document.querySelector('.year-text').addEventListener('click', function() {
+            for (let i = 0; i < 80; i++) {
+                particles.push(new Particle(centerX, centerY - 100));
+            }
+            
+            // Add floating effect
+            this.style.transform = 'scale(1) translateY(-30px)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1.15) translateY(-30px)';
+            }, 100);
+        });
+
+        // Mouse movement effect
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                particles.push(new Particle(e.clientX, e.clientY));
+            }
+        });
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Start animation
+        animate();
+    </script>
+</body>
+</html>
